@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindIt — Campus Lost & Found Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ━━━ HERO ━━━ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-mark">📍</div>
+        <div>
+          <div class="brand-name">FindIt</div>
+          <div class="brand-tag">Campus Lost & Found Board</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <button class="dark-btn" id="dark-btn">🌙 Dark</button>
+        <button class="post-btn" id="open-post">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Post a Notice
+        </button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n c-total" id="hs-total">0</div><div class="hstat-l">Total Posted</div><div class="hstat-s" id="hs-ts">All time</div></div>
+      <div class="hstat"><div class="hstat-n c-lost" id="hs-lost">0</div><div class="hstat-l">Items Lost</div><div class="hstat-s" id="hs-ls">Awaiting owner</div></div>
+      <div class="hstat"><div class="hstat-n c-found" id="hs-found">0</div><div class="hstat-l">Items Found</div><div class="hstat-s" id="hs-fs">Looking for owner</div></div>
+      <div class="hstat"><div class="hstat-n c-claimed" id="hs-claimed">0</div><div class="hstat-l">Reunited ✓</div><div class="hstat-s" id="hs-rate">0% success rate</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━ TOOLBAR ━━━ -->
+<div class="toolbar">
+  <div class="tb-inner">
+    <div class="sw">
+      <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input type="text" id="srch" placeholder="Search item, location, name, matric…"/>
+    </div>
+    <div class="fgrp">
+      <button class="fbtn on-a" data-f="all">All</button>
+      <button class="fbtn fl" data-f="lost"><span class="dot"></span>Lost</button>
+      <button class="fbtn ff" data-f="found"><span class="dot"></span>Found</button>
+      <button class="fbtn fc" data-f="claimed"><span class="dot"></span>Claimed</button>
+    </div>
+    <select class="srt" id="srt">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="urgent">Urgent first</option>
+      <option value="lost-first">Lost first</option>
+      <option value="found-first">Found first</option>
+    </select>
+    <span class="rc" id="rc">— items</span>
+  </div>
+</div>
+
+<!-- ━━━ CATEGORY BAR ━━━ -->
+<div class="catbar" id="catbar">
+  <button class="cbtn on" data-cat="all">🗂 All</button>
+  <button class="cbtn" data-cat="Electronics">💻 Electronics</button>
+  <button class="cbtn" data-cat="Clothing">👕 Clothing</button>
+  <button class="cbtn" data-cat="Books & Stationery">📖 Books</button>
+  <button class="cbtn" data-cat="ID & Cards">🪪 ID & Cards</button>
+  <button class="cbtn" data-cat="Bags & Accessories">🎒 Bags</button>
+  <button class="cbtn" data-cat="Keys">🔑 Keys</button>
+  <button class="cbtn" data-cat="Money & Wallet">💰 Wallet</button>
+  <button class="cbtn" data-cat="Sports & Gym">⚽ Sports</button>
+  <button class="cbtn" data-cat="Other">📦 Other</button>
+</div>
+
+<!-- ━━━ BOARD ━━━ -->
+<div class="bwrap"><div class="board" id="board"></div></div>
+
+<!-- ━━━ DETAIL MODAL ━━━ -->
+<div class="overlay hidden" id="det-ov">
+  <div class="modal">
+    <div class="mhead"><div class="mtitle" id="dm-title">—</div><button class="mclose" id="dm-close">✕</button></div>
+    <div class="mbody">
+      <div class="dm-img" id="dm-img">📦</div>
+      <div class="dm-brow" id="dm-brow"></div>
+      <div class="dm-field"><div class="sec-lbl">Description</div><p id="dm-desc">—</p></div>
+      <div class="dm-grid">
+        <div class="dm-box"><div class="sec-lbl">📍 Location</div><p id="dm-loc">—</p></div>
+        <div class="dm-box"><div class="sec-lbl">📅 Date</div><p id="dm-date">—</p></div>
+        <div class="dm-box"><div class="sec-lbl">🏷 Category</div><p id="dm-cat">—</p></div>
+        <div class="dm-box"><div class="sec-lbl">⏱ Posted</div><p id="dm-posted">—</p></div>
+      </div>
+      <div class="sec-lbl" style="margin-bottom:7px">Contact</div>
+      <div class="dm-cbox"><div class="cn" id="dm-cname">—</div><div class="cd" id="dm-cdetail">—</div></div>
+      <div class="dm-acts" id="dm-acts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━ POST MODAL ━━━ -->
+<div class="overlay hidden" id="post-ov">
+  <div class="modal fmw">
+    <div class="mhead"><div class="mtitle">Post a Notice</div><button class="mclose" id="pm-close">✕</button></div>
+    <div class="mbody">
+
+      <div class="fsec">
+        <div class="fsec-t">What happened?</div>
+        <div class="fg"><label>Type *</label>
+          <div class="tpick">
+            <button class="tp tl on" data-t="lost">🔴 I Lost Something</button>
+            <button class="tp tf" data-t="found">🟢 I Found Something</button>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Item Name *</label>
+          <input type="text" id="f-title" placeholder="e.g., Black Samsung earbuds, Student ID card" maxlength="60"/>
+          <div class="cc"><span id="tcc">0</span>/60</div>
+        </div>
+        <div class="fg">
+          <label>Description * — colour, brand, size, unique marks</label>
+          <textarea id="f-desc" placeholder="The more detail you give, the faster someone can identify it…" maxlength="300"></textarea>
+          <div class="cc"><span id="dcc">0</span>/300</div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-t">Where & When</div>
+        <div class="frow">
+          <div class="fg"><label>Location</label><input type="text" id="f-loc" placeholder="e.g., Library Block B, Level 2" maxlength="60"/></div>
+          <div class="fg"><label>Date</label><input type="date" id="f-date"/></div>
+        </div>
+        <div class="fg"><label>Category</label>
+          <select id="f-cat">
+            <option>Electronics</option><option>Clothing</option><option>Books & Stationery</option>
+            <option>ID & Cards</option><option>Bags & Accessories</option><option>Keys</option>
+            <option>Money & Wallet</option><option>Sports & Gym</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-t">Your Details</div>
+        <div class="frow">
+          <div class="fg"><label>Full Name *</label><input type="text" id="f-name" placeholder="Your full name" maxlength="50"/></div>
+          <div class="fg"><label>Matric / Student ID</label><input type="text" id="f-matric" placeholder="e.g., 2023001234" maxlength="20"/></div>
+        </div>
+        <div class="fg"><label>Phone or Email *</label><input type="text" id="f-contact" placeholder="How should people reach you?" maxlength="80"/></div>
+      </div>
+
+      <button class="sub-btn" id="sub-btn">📌 Pin to Board</button>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━ TOAST ━━━ -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
